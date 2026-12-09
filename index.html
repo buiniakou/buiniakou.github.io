@@ -4,221 +4,418 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yahor Buiniakou · Design &amp; Projects</title>
-<meta name="description" content="Graphic design and web projects by Yahor Buiniakou.">
-<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Graphic design, web tools and WordPress plugins by Yahor Buiniakou.">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Yahor Buiniakou · Design &amp; Projects">
+<meta property="og:description" content="Graphic design, web tools and WordPress plugins.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/25943566?v=4&s=400">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f6f5f1;
-  --card: #ffffff;
-  --text: #1a1a1a;
-  --muted: #6b6a66;
-  --line: #e4e2dc;
-  --accent: #2f5fd0;
-  --chip: #f0efea;
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-2: #f3f3f1;
+  --text: #111113;
+  --muted: #64646b;
+  --faint: #9a9aa2;
+  --line: #e7e6e3;
+  --line-strong: #d6d5d1;
+  --accent: #4f46e5;
+  --accent-2: #0ea5e9;
+  --accent-soft: rgba(79, 70, 229, .09);
+  --on-accent: #ffffff;
+  --shadow: 0 1px 2px rgba(16, 16, 20, .04), 0 8px 24px -12px rgba(16, 16, 20, .12);
+  --shadow-hover: 0 2px 4px rgba(16, 16, 20, .05), 0 18px 40px -16px rgba(16, 16, 20, .22);
+  --glow: rgba(99, 102, 241, .18);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121212;
-    --card: #1b1b1b;
-    --text: #ededed;
-    --muted: #9a9a96;
-    --line: #2c2c2c;
-    --accent: #8aa9ff;
-    --chip: #242424;
+    --bg: #0c0c0e;
+    --surface: #151518;
+    --surface-2: #1c1c20;
+    --text: #f2f2f3;
+    --muted: #a0a0a9;
+    --faint: #6c6c75;
+    --line: #26262b;
+    --line-strong: #34343b;
+    --accent: #8b87ff;
+    --accent-2: #38bdf8;
+    --accent-soft: rgba(139, 135, 255, .12);
+    --on-accent: #0c0c0e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -12px rgba(0, 0, 0, .6);
+    --shadow-hover: 0 2px 4px rgba(0, 0, 0, .4), 0 18px 40px -16px rgba(0, 0, 0, .8);
+    --glow: rgba(139, 135, 255, .14);
   }
 }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Geist', system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.55;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 960px; margin: 0 auto; padding: 56px 24px 40px; }
+body::before {
+  content: "";
+  position: absolute;
+  inset: -240px 0 auto;
+  height: 720px;
+  background:
+    radial-gradient(520px 320px at 18% 40%, var(--glow), transparent 70%),
+    radial-gradient(420px 280px at 82% 30%, rgba(14, 165, 233, .10), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 
-header { margin-bottom: 28px; }
-.hello { display: flex; align-items: center; gap: 14px; }
-.avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--chip); flex-shrink: 0; }
-h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
-.sub { color: var(--muted); font-size: 15px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-/* Tabs */
+/* Top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.topbar.scrolled { border-bottom-color: var(--line); }
+.topbar .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
+.mark {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .02em; text-decoration: none; flex-shrink: 0;
+}
 .tabs {
-  display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 32px;
-  background: var(--chip); border-radius: 999px; max-width: 100%;
+  display: inline-flex; gap: 2px; padding: 4px; margin: 0 auto;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px;
 }
 .tabs a {
   text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500;
-  padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+  padding: 7px 16px; border-radius: 999px; white-space: nowrap; transition: color .15s, background-color .15s;
 }
-.tabs a[aria-selected="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.tabs a:hover { color: var(--text); }
+.tabs a[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.gh {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  font-size: 14px; font-weight: 500; color: var(--text);
+  padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface);
+  transition: border-color .15s;
+}
+.gh:hover { border-color: var(--faint); }
+.gh svg { width: 16px; height: 16px; }
+
+/* Hero */
+.hero { padding: 72px 0 56px; }
+.hero-top { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.avatar {
+  width: 56px; height: 56px; border-radius: 50%; background: var(--surface-2); flex-shrink: 0;
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--line-strong);
+}
+.status {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted);
+  padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+}
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.18); }
+h1 {
+  font-size: clamp(40px, 7vw, 76px); font-weight: 700; letter-spacing: -0.045em; line-height: 1.02;
+  max-width: 14ch;
+}
+h1 .grad {
+  background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lede { margin-top: 22px; max-width: 560px; font-size: clamp(17px, 2vw, 19px); color: var(--muted); }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.skills span {
+  font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; font-weight: 500; color: var(--muted);
+  padding: 5px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line);
+}
+
+/* Panels and sections */
 .panel[hidden] { display: none; }
+section { padding-top: 8px; }
+section + section { margin-top: 64px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.sec-head p { color: var(--muted); font-size: 14px; }
+.count { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: var(--faint); }
 
-.intro { max-width: 560px; color: var(--muted); font-size: 16px; margin-bottom: 28px; }
-
-h2 {
-  font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--muted); margin: 0 0 14px;
-}
-section + section { margin-top: 44px; }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+/* Cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
 .card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 18px 18px 16px; display: flex; flex-direction: column; min-width: 0;
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  padding: 22px; box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
-.card h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
-.card p { color: var(--muted); font-size: 14px; margin-top: 4px; flex: 1; }
-.links { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--line-strong); }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.icon {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.icon svg { width: 20px; height: 20px; }
+.tag {
+  font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500;
+  color: var(--muted); letter-spacing: .02em; padding: 4px 8px; border-radius: 6px; background: var(--surface-2);
+}
+.card h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.card p { color: var(--muted); font-size: 14.5px; margin-top: 6px; flex: 1; }
+.links { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
 .links a {
+  display: inline-flex; align-items: center; gap: 6px;
   font-size: 13px; font-weight: 500; text-decoration: none; color: var(--text);
-  background: var(--chip); border-radius: 999px; padding: 6px 12px;
-  transition: opacity .15s;
+  border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 13px;
+  transition: background-color .15s, border-color .15s, color .15s;
 }
-.links a.live { background: var(--accent); color: var(--bg); }
-.links a:hover { opacity: .85; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.earlier .card { background: transparent; }
+.links a:hover { border-color: var(--faint); background: var(--surface-2); }
+.links a.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.links a.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.links svg { width: 14px; height: 14px; }
+
+/* Featured plugins */
+.plugins .card { padding: 24px; }
+.plugins .icon { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+.ver { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: var(--accent); background: var(--accent-soft); padding: 4px 8px; border-radius: 6px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 14px; font-size: 12.5px; color: var(--faint); }
+
+/* Earlier work */
+.earlier .card { background: transparent; box-shadow: none; }
+.earlier .icon { background: var(--surface-2); color: var(--muted); }
 
 /* Design gallery */
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .work { margin: 0; min-width: 0; }
 .work button {
   display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 1px solid var(--line);
-  border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in;
+  border-radius: 18px; overflow: hidden; background: #fff; cursor: zoom-in; box-shadow: var(--shadow);
+  transition: box-shadow .2s, transform .2s;
 }
-.work img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .25s; }
-.work button:hover img { transform: scale(1.03); }
-.work figcaption { font-size: 14px; margin-top: 8px; }
-.work figcaption span { display: block; color: var(--muted); font-size: 13px; }
+.work button:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+.work img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .35s ease; }
+.work button:hover img { transform: scale(1.04); }
+.work figcaption { font-size: 14.5px; font-weight: 500; margin-top: 10px; }
+.work figcaption span { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
 
 /* Lightbox */
 dialog {
   border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh;
   width: 100vw; height: 100vh; margin: 0;
 }
-dialog::backdrop { background: rgba(0,0,0,.88); }
+dialog::backdrop { background: rgba(8, 8, 10, .9); backdrop-filter: blur(6px); }
 dialog[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-dialog img { max-width: calc(100vw - 32px); max-height: calc(100vh - 110px); object-fit: contain; background: #fff; border-radius: 8px; }
-dialog p { color: #eee; font-size: 14px; margin-top: 12px; text-align: center; padding: 0 16px; }
+dialog img { max-width: calc(100vw - 32px); max-height: calc(100vh - 110px); object-fit: contain; background: #fff; border-radius: 12px; }
+dialog p { color: #eee; font-size: 14px; margin-top: 14px; text-align: center; padding: 0 16px; }
 dialog .close {
-  position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%;
-  border: 0; background: rgba(255,255,255,.15); color: #fff; font-size: 24px; line-height: 44px; cursor: pointer;
+  position: fixed; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 24px; line-height: 44px; cursor: pointer;
 }
 
-footer {
-  margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
-  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-}
-footer a { color: var(--muted); }
+/* Footer */
+footer { margin-top: 96px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 40px; font-size: 13px; color: var(--muted); }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--text); }
 
-@media (max-width: 720px) {
-  .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .card:hover, .work button:hover { transform: none; }
 }
-@media (max-width: 480px) {
-  .wrap { padding: 36px 16px 32px; }
-  h1 { font-size: 24px; }
-  .tabs { margin-bottom: 24px; }
-  .grid { grid-template-columns: 1fr; gap: 10px; }
-  .gallery { grid-template-columns: 1fr; gap: 20px; }
+@media (max-width: 760px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .gh span { display: none; }
+  .gh { padding: 8px; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 16px; }
+  .topbar .wrap { gap: 10px; }
+  .tabs a { padding: 7px 12px; font-size: 13px; }
+  .hero { padding: 44px 0 40px; }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .gallery { grid-template-columns: 1fr; gap: 22px; }
+  .sec-head { flex-direction: column; gap: 2px; }
+  section + section { margin-top: 48px; }
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="hello">
-      <img class="avatar" src="https://avatars.githubusercontent.com/u/25943566?v=4&s=104" alt="" width="52" height="52">
-      <div>
-        <h1>Yahor Buiniakou</h1>
-        <div class="sub">Graphic Designer &amp; Web Developer</div>
-      </div>
-    </div>
-  </header>
 
-  <nav class="tabs" role="tablist">
-    <a href="#projects" id="tab-projects" role="tab" aria-controls="panel-projects" aria-selected="true">Projects</a>
-    <a href="#design" id="tab-design" role="tab" aria-controls="panel-design" aria-selected="false">Graphic Design</a>
-  </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-code" viewBox="0 0 16 16"><path d="m5.5 4.5-3.5 3.5 3.5 3.5M10.5 4.5 14 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5v8m-3.5-3.5L8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5m6-5v5M6 7h12v4a6 6 0 0 1-12 0V7Zm6 10v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.3-.4-.4-2.3 2.6-2.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m9 4-6 2.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11v13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14m-3 0h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4m5 4V8m5 8v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0Zm5-3.5c0-1.5 1-1.5 1-3m3.5 3c0-1.5 1-1.5 1-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="m4 17 5-4.5 4 3.5 2.5-2 4.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5Z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+
+<header class="topbar" id="top">
+  <div class="wrap">
+    <a class="mark" href="#projects" aria-label="Yahor Buiniakou, home">YB</a>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <a href="#projects" id="tab-projects" role="tab" aria-controls="panel-projects" aria-selected="true">Projects</a>
+      <a href="#design" id="tab-design" role="tab" aria-controls="panel-design" aria-selected="false">Graphic design</a>
+    </nav>
+    <a class="gh" href="https://github.com/buiniakou">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-top">
+      <img class="avatar" src="https://avatars.githubusercontent.com/u/25943566?v=4&s=112" alt="" width="56" height="56">
+      <span class="status">Graphic designer &amp; web developer</span>
+    </div>
+    <h1 id="hero-title">Hi, I'm Yahor. I design brands and <span class="grad">build for the web.</span></h1>
+    <p class="lede">WordPress plugins, small web tools and maps, plus logos, packaging and posters. Everything here is open source or viewable in full.</p>
+    <div class="skills" aria-label="Tools and skills">
+      <span>WordPress</span><span>PHP</span><span>JavaScript</span><span>HTML &amp; CSS</span><span>Branding</span><span>Illustration</span>
+    </div>
+  </section>
 
   <!-- ============ PROJECTS ============ -->
   <div class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
-    <p class="intro">Small web tools, maps and sites I've built. Each card links to the live page and its code.</p>
 
-    <section>
-      <h2>Recent</h2>
+    <section class="plugins" aria-labelledby="h-plugins">
+      <div class="sec-head">
+        <h2 id="h-plugins">WordPress plugins</h2>
+        <span class="count">03 · GPL-2.0</span>
+      </div>
       <div class="grid">
         <article class="card">
-          <h3>EV Image Prep</h3>
-          <p>Browser tool for prepping Everyday.Vegas article images.</p>
-          <div class="links"><a class="live" href="https://buiniakou.github.io/ev-image-prep/">Open</a><a href="https://github.com/buiniakou/ev-image-prep">Code</a></div>
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-plug"/></svg></span><span class="ver">v1.2.0</span></div>
+          <h3>QuickChat Floating Widget</h3>
+          <p>A floating contact button with WhatsApp, phone, SMS, email, Messenger, Instagram, Telegram and a built-in form. Business hours, page targeting and a live-preview settings screen.</p>
+          <div class="links">
+            <a class="primary" href="https://github.com/buiniakou/quickchat-floating-widget/releases/latest"><svg aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+            <a href="https://github.com/buiniakou/quickchat-floating-widget"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+          </div>
         </article>
         <article class="card">
-          <h3>Car Meet Spots</h3>
-          <p>Interactive map of GTA V car meet spots.</p>
-          <div class="links"><a class="live" href="https://buiniakou.github.io/carmeet-map/">Open</a><a href="https://github.com/buiniakou/carmeet-map">Code</a></div>
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-plug"/></svg></span><span class="ver">v1.0.3</span></div>
+          <h3>Flatsome Extra Follow Icons</h3>
+          <p>Adds Yelp, Angi, Nextdoor, Houzz, BBB and Google profile links to the Flatsome theme's native Follow Icons and <code>[follow]</code> shortcode.</p>
+          <div class="links">
+            <a class="primary" href="https://github.com/buiniakou/flatsome-extra-follow-icons/releases/latest"><svg aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+            <a href="https://github.com/buiniakou/flatsome-extra-follow-icons"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+          </div>
         </article>
         <article class="card">
-          <h3>Lunch Ledger</h3>
-          <p>A simple tracker for lunches.</p>
-          <div class="links"><a class="live" href="https://buiniakou.github.io/lunch/">Open</a><a href="https://github.com/buiniakou/lunch">Code</a></div>
-        </article>
-        <article class="card">
-          <h3>Claude 2× Tracker</h3>
-          <p>Real-time check for Claude's off-peak window, when usage limits double.</p>
-          <div class="links"><a class="live" href="https://buiniakou.github.io/claude-tracker/">Open</a><a href="https://github.com/buiniakou/claude-tracker">Code</a></div>
-        </article>
-        <article class="card">
-          <h3>Exploring Out Loud</h3>
-          <p>Technical brief for the XOL site: architecture, content system, editors and REST API.</p>
-          <div class="links"><a class="live" href="https://buiniakou.github.io/XOL/">Open</a><a href="https://github.com/buiniakou/XOL">Code</a></div>
-        </article>
-        <article class="card">
-          <h3>Clock</h3>
-          <p>Full-screen clock with digital, analog, flip, binary and word faces.</p>
-          <div class="links"><a class="live" href="https://buiniakou.github.io/clock/">Open</a><a href="https://github.com/buiniakou/clock">Code</a></div>
-        </article>
-        <article class="card">
-          <h3>Work Progress</h3>
-          <p>Shows how far through the workday you are, hour by hour.</p>
-          <div class="links"><a class="live" href="https://buiniakou.github.io/time/">Open</a><a href="https://github.com/buiniakou/time">Code</a></div>
-        </article>
-        <article class="card">
-          <h3>Text Utilities</h3>
-          <p>Slug-to-title and case converter, with one-click copy.</p>
-          <div class="links"><a class="live" href="https://buiniakou.github.io/slug-2-title/">Open</a><a href="https://github.com/buiniakou/slug-2-title">Code</a></div>
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-plug"/></svg></span><span class="ver">v1.0.1</span></div>
+          <h3>K2 Clickable Image Boxes</h3>
+          <p>Makes a whole Flatsome Image Box clickable when its image has a link, while leaving cards with their own buttons untouched.</p>
+          <div class="links">
+            <a class="primary" href="https://github.com/buiniakou/k2-clickable-image-boxes/releases/latest"><svg aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+            <a href="https://github.com/buiniakou/k2-clickable-image-boxes"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="earlier">
-      <h2>Earlier work · 2019–2022</h2>
+    <section aria-labelledby="h-tools">
+      <div class="sec-head">
+        <h2 id="h-tools">Web tools &amp; experiments</h2>
+        <span class="count">08</span>
+      </div>
       <div class="grid">
         <article class="card">
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-image"/></svg></span><span class="tag">Tool</span></div>
+          <h3>EV Image Prep</h3>
+          <p>Browser tool for prepping Everyday.Vegas article images.</p>
+          <div class="links"><a class="primary" href="https://buiniakou.github.io/ev-image-prep/"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Open</a><a href="https://github.com/buiniakou/ev-image-prep"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-map"/></svg></span><span class="tag">Map</span></div>
+          <h3>Car Meet Spots</h3>
+          <p>Interactive map of GTA V car meet spots.</p>
+          <div class="links"><a class="primary" href="https://buiniakou.github.io/carmeet-map/"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Open</a><a href="https://github.com/buiniakou/carmeet-map"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-bowl"/></svg></span><span class="tag">App</span></div>
+          <h3>Lunch Ledger</h3>
+          <p>A simple tracker for lunches.</p>
+          <div class="links"><a class="primary" href="https://buiniakou.github.io/lunch/"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Open</a><a href="https://github.com/buiniakou/lunch"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="tag">Tool</span></div>
+          <h3>Claude 2× Tracker</h3>
+          <p>Real-time check for Claude's off-peak window, when usage limits double.</p>
+          <div class="links"><a class="primary" href="https://buiniakou.github.io/claude-tracker/"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Open</a><a href="https://github.com/buiniakou/claude-tracker"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><span class="tag">Brief</span></div>
+          <h3>Exploring Out Loud</h3>
+          <p>Technical brief for the XOL site: architecture, content system, editors and REST API.</p>
+          <div class="links"><a class="primary" href="https://buiniakou.github.io/XOL/"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Open</a><a href="https://github.com/buiniakou/XOL"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span class="tag">App</span></div>
+          <h3>Clock</h3>
+          <p>Full-screen clock with digital, analog, flip, binary and word faces.</p>
+          <div class="links"><a class="primary" href="https://buiniakou.github.io/clock/"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Open</a><a href="https://github.com/buiniakou/clock"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="tag">App</span></div>
+          <h3>Work Progress</h3>
+          <p>Shows how far through the workday you are, hour by hour.</p>
+          <div class="links"><a class="primary" href="https://buiniakou.github.io/time/"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Open</a><a href="https://github.com/buiniakou/time"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-text"/></svg></span><span class="tag">Tool</span></div>
+          <h3>Text Utilities</h3>
+          <p>Slug-to-title and case converter, with one-click copy.</p>
+          <div class="links"><a class="primary" href="https://buiniakou.github.io/slug-2-title/"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Open</a><a href="https://github.com/buiniakou/slug-2-title"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="earlier" aria-labelledby="h-earlier">
+      <div class="sec-head">
+        <h2 id="h-earlier">Earlier sites</h2>
+        <span class="count">2019–2022</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span class="tag">2022</span></div>
           <h3>Half Pipe Hippies</h3>
           <p>Site for a skate shop: boards, trucks, wheels and apparel.</p>
-          <div class="links"><a class="live" href="https://buiniakou.github.io/hph/">Open</a><a href="https://github.com/buiniakou/hph">Code</a></div>
+          <div class="links"><a href="https://buiniakou.github.io/hph/"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Open</a><a href="https://github.com/buiniakou/hph"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a></div>
         </article>
         <article class="card">
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span class="tag">2019</span></div>
           <h3>Eco Tree</h3>
           <p>Site for a shop selling wooden furniture and goods.</p>
-          <div class="links"><a class="live" href="https://buiniakou.github.io/ecotree/">Open</a><a href="https://github.com/buiniakou/ecotree">Code</a></div>
+          <div class="links"><a href="https://buiniakou.github.io/ecotree/"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Open</a><a href="https://github.com/buiniakou/ecotree"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a></div>
         </article>
         <article class="card">
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span class="tag">2020</span></div>
           <h3>Vegas Vortechs</h3>
           <p>Site for a robotics team: lessons, gallery and contact.</p>
-          <div class="links"><a class="live" href="https://buiniakou.github.io/robotics/">Open</a><a href="https://github.com/buiniakou/robotics">Code</a></div>
+          <div class="links"><a href="https://buiniakou.github.io/robotics/"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Open</a><a href="https://github.com/buiniakou/robotics"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a></div>
         </article>
         <article class="card">
+          <div class="card-top"><span class="icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span class="tag">2019</span></div>
           <h3>Capstone</h3>
           <p>Progress site for a capstone project.</p>
-          <div class="links"><a class="live" href="https://buiniakou.github.io/capstone/">Open</a><a href="https://github.com/buiniakou/capstone">Code</a></div>
+          <div class="links"><a href="https://buiniakou.github.io/capstone/"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Open</a><a href="https://github.com/buiniakou/capstone"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a></div>
         </article>
       </div>
     </section>
@@ -226,43 +423,49 @@ footer a { color: var(--muted); }
 
   <!-- ============ GRAPHIC DESIGN ============ -->
   <div class="panel" id="panel-design" role="tabpanel" aria-labelledby="tab-design" hidden>
-    <p class="intro">Logos, packaging, posters and illustration. Tap any piece to see it full size.</p>
+    <section aria-labelledby="h-design">
+      <div class="sec-head">
+        <h2 id="h-design">Graphic design</h2>
+        <p>Logos, packaging, posters and illustration. Tap any piece to see it full size.</p>
+      </div>
+      <div class="gallery">
+        <figure class="work"><button data-full="design/coco-logo.jpg"><img src="design/thumbs/coco-logo.jpg" alt="Yahor's Coco logo" loading="lazy"></button><figcaption>Logo<span>Yahor's Coco</span></figcaption></figure>
+        <figure class="work"><button data-full="design/coco-packaging.jpg"><img src="design/thumbs/coco-packaging.jpg" alt="Yahor's Coco chocolate packaging and merch" loading="lazy"></button><figcaption>Packaging &amp; merch<span>Yahor's Coco</span></figcaption></figure>
+        <figure class="work"><button data-full="design/coco-infographic.png"><img src="design/thumbs/coco-infographic.png" alt="Yahor's Coco community infographic" loading="lazy"></button><figcaption>Community infographic<span>Yahor's Coco</span></figcaption></figure>
 
-    <div class="gallery">
-      <figure class="work"><button data-full="design/coco-logo.jpg"><img src="design/thumbs/coco-logo.jpg" alt="Yahor's Coco logo" loading="lazy"></button><figcaption>Logo<span>Yahor's Coco</span></figcaption></figure>
-      <figure class="work"><button data-full="design/coco-packaging.jpg"><img src="design/thumbs/coco-packaging.jpg" alt="Yahor's Coco chocolate packaging and merch" loading="lazy"></button><figcaption>Packaging &amp; merch<span>Yahor's Coco</span></figcaption></figure>
-      <figure class="work"><button data-full="design/coco-infographic.png"><img src="design/thumbs/coco-infographic.png" alt="Yahor's Coco community infographic" loading="lazy"></button><figcaption>Community infographic<span>Yahor's Coco</span></figcaption></figure>
+        <figure class="work"><button data-full="design/primetime-logo-green.jpg"><img src="design/thumbs/primetime-logo-green.jpg" alt="Prime Time Van Lines logo in green" loading="lazy"></button><figcaption>Logo<span>Prime Time Van Lines</span></figcaption></figure>
+        <figure class="work"><button data-full="design/primetime-logo-sheet.jpg"><img src="design/thumbs/primetime-logo-sheet.jpg" alt="Prime Time Van Lines logo variations" loading="lazy"></button><figcaption>Logo explorations<span>Prime Time Van Lines</span></figcaption></figure>
+        <figure class="work"><button data-full="design/primetime-sketch-logo.png"><img src="design/thumbs/primetime-sketch-logo.png" alt="Prime Time Van Lines sketched logo" loading="lazy"></button><figcaption>Sketch logo<span>Prime Time Van Lines</span></figcaption></figure>
 
-      <figure class="work"><button data-full="design/primetime-logo-green.jpg"><img src="design/thumbs/primetime-logo-green.jpg" alt="Prime Time Van Lines logo in green" loading="lazy"></button><figcaption>Logo<span>Prime Time Van Lines</span></figcaption></figure>
-      <figure class="work"><button data-full="design/primetime-logo-sheet.jpg"><img src="design/thumbs/primetime-logo-sheet.jpg" alt="Prime Time Van Lines logo variations" loading="lazy"></button><figcaption>Logo explorations<span>Prime Time Van Lines</span></figcaption></figure>
-      <figure class="work"><button data-full="design/primetime-sketch-logo.png"><img src="design/thumbs/primetime-sketch-logo.png" alt="Prime Time Van Lines sketched logo" loading="lazy"></button><figcaption>Sketch logo<span>Prime Time Van Lines</span></figcaption></figure>
+        <figure class="work"><button data-full="design/vortechs-logo.png"><img src="design/thumbs/vortechs-logo.png" alt="Vegas Vortechs logo" loading="lazy"></button><figcaption>Logo<span>Vegas Vortechs</span></figcaption></figure>
+        <figure class="work"><button data-full="design/vortechs-tshirt.png"><img src="design/thumbs/vortechs-tshirt.png" alt="Vegas Vortechs T-shirt" loading="lazy"></button><figcaption>T-shirt<span>Vegas Vortechs</span></figcaption></figure>
+        <figure class="work"><button data-full="design/ecotree-logo-stacked.png"><img src="design/thumbs/ecotree-logo-stacked.png" alt="Eco Tree logo, stacked" loading="lazy"></button><figcaption>Logo, stacked<span>Eco Tree</span></figcaption></figure>
 
-      <figure class="work"><button data-full="design/vortechs-logo.png"><img src="design/thumbs/vortechs-logo.png" alt="Vegas Vortechs logo" loading="lazy"></button><figcaption>Logo<span>Vegas Vortechs</span></figcaption></figure>
-      <figure class="work"><button data-full="design/vortechs-tshirt.png"><img src="design/thumbs/vortechs-tshirt.png" alt="Vegas Vortechs T-shirt" loading="lazy"></button><figcaption>T-shirt<span>Vegas Vortechs</span></figcaption></figure>
-      <figure class="work"><button data-full="design/ecotree-logo-stacked.png"><img src="design/thumbs/ecotree-logo-stacked.png" alt="Eco Tree logo, stacked" loading="lazy"></button><figcaption>Logo, stacked<span>Eco Tree</span></figcaption></figure>
+        <figure class="work"><button data-full="design/ecotree-logo-wide.png"><img src="design/thumbs/ecotree-logo-wide.png" alt="Eco Tree logo, wide" loading="lazy"></button><figcaption>Logo, wide<span>Eco Tree</span></figcaption></figure>
+        <figure class="work"><button data-full="design/educative-action-1.jpg"><img src="design/thumbs/educative-action-1.jpg" alt="Educative Action poster on military and school funding" loading="lazy"></button><figcaption>Poster 1<span>Educative Action</span></figcaption></figure>
+        <figure class="work"><button data-full="design/educative-action-2.jpg"><img src="design/thumbs/educative-action-2.jpg" alt="Educative Action poster on the CCSD budget" loading="lazy"></button><figcaption>Poster 2<span>Educative Action</span></figcaption></figure>
 
-      <figure class="work"><button data-full="design/ecotree-logo-wide.png"><img src="design/thumbs/ecotree-logo-wide.png" alt="Eco Tree logo, wide" loading="lazy"></button><figcaption>Logo, wide<span>Eco Tree</span></figcaption></figure>
-      <figure class="work"><button data-full="design/educative-action-1.jpg"><img src="design/thumbs/educative-action-1.jpg" alt="Educative Action poster on military and school funding" loading="lazy"></button><figcaption>Poster 1<span>Educative Action</span></figcaption></figure>
-      <figure class="work"><button data-full="design/educative-action-2.jpg"><img src="design/thumbs/educative-action-2.jpg" alt="Educative Action poster on the CCSD budget" loading="lazy"></button><figcaption>Poster 2<span>Educative Action</span></figcaption></figure>
+        <figure class="work"><button data-full="design/vitamin-8.jpg"><img src="design/thumbs/vitamin-8.jpg" alt="Vitamin 8 drink poster" loading="lazy"></button><figcaption>Drink poster<span>Vitamin 8</span></figcaption></figure>
+        <figure class="work"><button data-full="design/typographer-poster.jpg"><img src="design/thumbs/typographer-poster.jpg" alt="Typographer career poster" loading="lazy"></button><figcaption>Typographer poster<span>Typography</span></figcaption></figure>
+        <figure class="work"><button data-full="design/bbq-rub-label.png"><img src="design/thumbs/bbq-rub-label.png" alt="Chicken BBQ Rub label" loading="lazy"></button><figcaption>Chicken BBQ Rub label<span>Packaging</span></figcaption></figure>
 
-      <figure class="work"><button data-full="design/vitamin-8.jpg"><img src="design/thumbs/vitamin-8.jpg" alt="Vitamin 8 drink poster" loading="lazy"></button><figcaption>Drink poster<span>Vitamin 8</span></figcaption></figure>
-      <figure class="work"><button data-full="design/typographer-poster.jpg"><img src="design/thumbs/typographer-poster.jpg" alt="Typographer career poster" loading="lazy"></button><figcaption>Typographer poster<span>Typography</span></figcaption></figure>
-      <figure class="work"><button data-full="design/bbq-rub-label.png"><img src="design/thumbs/bbq-rub-label.png" alt="Chicken BBQ Rub label" loading="lazy"></button><figcaption>Chicken BBQ Rub label<span>Packaging</span></figcaption></figure>
+        <figure class="work"><button data-full="design/snowboard-cover.jpg"><img src="design/thumbs/snowboard-cover.jpg" alt="Snowboard game cover illustration" loading="lazy"></button><figcaption>Snowboard game cover<span>Fan art</span></figcaption></figure>
+        <figure class="work"><button data-full="design/cliff-sunset.jpg"><img src="design/thumbs/cliff-sunset.jpg" alt="Flat illustration of two figures on a cliff at sunset" loading="lazy"></button><figcaption>Cliff sunset<span>Illustration</span></figcaption></figure>
+        <figure class="work"><button data-full="design/skateboarder.jpg"><img src="design/thumbs/skateboarder.jpg" alt="Skateboarder holding a board overhead on green" loading="lazy"></button><figcaption>Skateboarder<span>Photo edit</span></figcaption></figure>
 
-      <figure class="work"><button data-full="design/snowboard-cover.jpg"><img src="design/thumbs/snowboard-cover.jpg" alt="Snowboard game cover illustration" loading="lazy"></button><figcaption>Snowboard game cover<span>Fan art</span></figcaption></figure>
-      <figure class="work"><button data-full="design/cliff-sunset.jpg"><img src="design/thumbs/cliff-sunset.jpg" alt="Flat illustration of two figures on a cliff at sunset" loading="lazy"></button><figcaption>Cliff sunset<span>Illustration</span></figcaption></figure>
-      <figure class="work"><button data-full="design/skateboarder.jpg"><img src="design/thumbs/skateboarder.jpg" alt="Skateboarder holding a board overhead on green" loading="lazy"></button><figcaption>Skateboarder<span>Photo edit</span></figcaption></figure>
-
-      <figure class="work"><button data-full="design/faded-portrait.jpg"><img src="design/thumbs/faded-portrait.jpg" alt="Faded portrait in a cap" loading="lazy"></button><figcaption>Faded portrait<span>Photo edit</span></figcaption></figure>
-      <figure class="work"><button data-full="design/vintage-photo.jpg"><img src="design/thumbs/vintage-photo.jpg" alt="Vintage press photo scan" loading="lazy"></button><figcaption>Vintage photo<span>Scan</span></figcaption></figure>
-    </div>
+        <figure class="work"><button data-full="design/faded-portrait.jpg"><img src="design/thumbs/faded-portrait.jpg" alt="Faded portrait in a cap" loading="lazy"></button><figcaption>Faded portrait<span>Photo edit</span></figcaption></figure>
+        <figure class="work"><button data-full="design/vintage-photo.jpg"><img src="design/thumbs/vintage-photo.jpg" alt="Vintage press photo scan" loading="lazy"></button><figcaption>Vintage photo<span>Scan</span></figcaption></figure>
+      </div>
+    </section>
   </div>
+</main>
 
-  <footer>
-    <span>Yahor Buiniakou</span>
+<footer>
+  <div class="wrap">
+    <span>© Yahor Buiniakou</span>
     <a href="https://github.com/buiniakou">github.com/buiniakou</a>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <dialog id="viewer" aria-label="Full-size image">
   <button class="close" aria-label="Close">×</button>
@@ -283,6 +486,11 @@ footer a { color: var(--muted); }
   }
   window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
   show(location.hash.slice(1));
+
+  var bar = document.querySelector('.topbar');
+  function onScroll() { bar.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   var dlg = document.getElementById('viewer');
   var big = dlg.querySelector('img'), cap = dlg.querySelector('p');
