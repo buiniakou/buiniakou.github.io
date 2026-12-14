@@ -175,7 +175,7 @@
 <noscript><div style="max-width:720px;margin:24px auto;padding:0 20px;color:#c7bdaf">
   <p>Web developer in Las Vegas. I build websites, WordPress plugins and small browser tools, and handle logos, packaging and print.</p>
   <p><a href="mailto:yahorbuiniakou@gmail.com">Email</a> · <a href="https://github.com/buiniakou">GitHub</a> · <a href="https://www.linkedin.com/in/buiniakou/">LinkedIn</a></p>
-  <p>Plugins: <a href="https://github.com/buiniakou/quickchat-floating-widget">QuickChat Floating Widget</a>, <a href="https://github.com/buiniakou/flatsome-extra-follow-icons">Flatsome Extra Follow Icons</a>, <a href="https://github.com/buiniakou/k2-clickable-image-boxes">K2 Clickable Image Boxes</a>.
+  <p>Plugins: <a href="https://github.com/buiniakou/quickchat-floating-widget">QuickChat Floating Widget</a>, <a href="https://github.com/buiniakou/flatsome-extra-follow-icons">Flatsome Extra Follow Icons</a>, <a href="https://github.com/buiniakou/k2-clickable-image-boxes">K2 Clickable Image Boxes</a>, <a href="https://github.com/buiniakou/k2-locations">K2 Locations</a>.
   Tools: <a href="https://buiniakou.github.io/vegas-day-trips/">Vegas Day Trips</a>, <a href="https://buiniakou.github.io/carmeet-map/">Car Meet Spots</a>, <a href="https://buiniakou.github.io/clock/">Clock</a>.</p>
 </div></noscript>
 
@@ -214,7 +214,7 @@
   const groupName = { plugins:'WordPress plugins', tools:'Web tools', older:'Older sites' };
   const sections = [
     ['Favorites', [['about', 'About'], ['all', 'All projects', items.length]]],
-    ['Projects', [['plugins', 'Plugins', 3], ['tools', 'Web tools', S.tools.length], ['older', 'Older sites', S.older.length]]],
+    ['Projects', [['plugins', 'Plugins', S.plugins.length], ['tools', 'Web tools', S.tools.length], ['older', 'Older sites', S.older.length]]],
     ['Media', [['design', 'Design work', S.design.length], ['map', 'Day Trips map']]],
   ];
   side.innerHTML = '<div class="dots"><i></i><i></i><i></i></div>' + sections.map(([h, list]) => `<h3>${h}</h3>` + list.map(([k, l, n]) => `<button data-s="${k}" aria-current="false">${ico[k]}${l}${n ? `<small>${n}</small>` : ''}</button>`).join('')).join('') +
