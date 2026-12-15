@@ -22,8 +22,8 @@ window.SITE = {
     { name: 'K2 Clickable Image Boxes', ver: '1.0.1', short: 'Whole-box links for Flatsome',
       desc: 'Makes a whole Flatsome Image Box clickable when its image has a link, and leaves boxes with their own buttons alone.',
       dl: 'https://github.com/buiniakou/k2-clickable-image-boxes/releases/latest', src: 'https://github.com/buiniakou/k2-clickable-image-boxes' },
-    { name: 'K2 Locations', ver: '1.0.1', short: 'Office map, cards and footer',
-      desc: 'One ordered list of office locations shown as a Leaflet map with numbered pins and cards, a card list or a compact footer through one shortcode. Works without JavaScript, map tiles or coordinates.',
+    { name: 'K2 Locations', ver: '1.1.0', short: 'Office map and cards',
+      desc: 'One ordered list of office locations shown as a Leaflet map with numbered pins and cards, a map on its own or a full-width card list through one shortcode, with three map height presets. Works without JavaScript, map tiles or coordinates.',
       dl: 'https://github.com/buiniakou/k2-locations/releases/latest', src: 'https://github.com/buiniakou/k2-locations' },
   ],
   tools: [
